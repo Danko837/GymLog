@@ -1,38 +1,74 @@
 <script setup>
-// Settings – zatiaľ ukážka komponentov FormInput (v-model) a BaseModal.
-// V kroku 9 sa hodnoty napoja na settings store a budú sa ukladať do localStorage.
+// Settings – profil a denné ciele. Hodnoty sú priamo v settings store,
+// v-model ich mení a store ich automaticky uloží do localStorage.
 import { ref } from 'vue'
+import { Check } from '@lucide/vue'
+import { useSettingsStore } from '@/stores/settings'
+import { clearAllState } from '@/utils/storage'
 import PageHeader from '@/components/PageHeader.vue'
 import FormInput from '@/components/FormInput.vue'
 import BaseModal from '@/components/BaseModal.vue'
 
-const name = ref('')
-const calorieGoal = ref(2500)
+const settingsStore = useSettingsStore()
 const isResetOpen = ref(false)
 
 function confirmReset() {
-  // Skutočné mazanie dát doplníme spolu so stores
-  isResetOpen.value = false
+  clearAllState()
+  // Znovu načítame aplikáciu, aby všetky stores začali s prázdnymi dátami
+  window.location.reload()
 }
 </script>
 
 <template>
   <section>
-    <PageHeader eyebrow="Profil a ciele" title="Nastavenia" description="Tvoje meno a denné ciele." />
+    <PageHeader eyebrow="Profil a ciele" title="Nastavenia" description="Tvoje meno a denné ciele.">
+      <template #actions>
+        <p class="saved"><Check :size="16" /> Ukladá sa automaticky</p>
+      </template>
+    </PageHeader>
 
     <div class="settings">
       <div class="card settings__card">
         <h2 class="settings__title">Profil</h2>
-        <FormInput v-model="name" label="Meno" placeholder="Ako ťa máme oslovovať?" />
-        <FormInput v-model="calorieGoal" label="Denný cieľ kalórií" type="number" unit="kcal" min="0" step="50" />
-        <p class="text-muted settings__preview">
-          {{ name ? `Ahoj, ${name}!` : 'Ahoj!' }} Cieľ: <span class="num">{{ calorieGoal || 0 }}</span> kcal denne.
+        <FormInput v-model="settingsStore.profile.name" label="Meno" placeholder="Ako ťa máme oslovovať?" />
+        <FormInput
+          v-model="settingsStore.profile.weightGoal"
+          label="Cieľová hmotnosť"
+          type="number"
+          unit="kg"
+          min="30"
+          max="300"
+          step="0.5"
+          placeholder="napr. 80"
+        />
+      </div>
+
+      <div class="card settings__card">
+        <h2 class="settings__title">Denné ciele výživy</h2>
+        <FormInput
+          v-model="settingsStore.profile.calorieGoal"
+          label="Kalórie"
+          type="number"
+          unit="kcal"
+          min="0"
+          step="50"
+        />
+        <div class="settings__macros">
+          <FormInput v-model="settingsStore.profile.proteinGoal" label="Bielkoviny" type="number" unit="g" min="0" />
+          <FormInput v-model="settingsStore.profile.carbsGoal" label="Sacharidy" type="number" unit="g" min="0" />
+          <FormInput v-model="settingsStore.profile.fatGoal" label="Tuky" type="number" unit="g" min="0" />
+        </div>
+        <p class="settings__hint">
+          Makrá spolu dávajú <span class="num">{{ settingsStore.macroCalories }}</span> kcal
+          (bielkoviny a sacharidy 4 kcal/g, tuky 9 kcal/g).
         </p>
       </div>
 
       <div class="card settings__card settings__card--danger">
         <h2 class="settings__title">Dáta</h2>
-        <p class="text-muted">Vymaže všetky tréningy, jedlá a záznamy hmotnosti z tohto prehliadača.</p>
+        <p class="text-muted">
+          Všetko sa ukladá iba v tomto prehliadači (localStorage). Vymazaním prídeš o tréningy, jedlá aj nastavenia.
+        </p>
         <div>
           <button class="btn btn--danger" type="button" @click="isResetOpen = true">Vymazať všetky dáta</button>
         </div>
@@ -69,7 +105,26 @@ function confirmReset() {
   font-size: var(--text-lg);
 }
 
-.settings__preview {
+.settings__macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.settings__hint {
   font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.saved svg {
+  color: var(--color-accent);
 }
 </style>
