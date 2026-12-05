@@ -27,6 +27,15 @@ const router = createRouter({
       meta: { title: 'Cviky' },
     },
     {
+      // Dynamická trasa: :slug je napr. "bench-press".
+      // props: true odovzdá slug komponentu ako prop (namiesto čítania $route.params)
+      path: '/exercises/:slug',
+      name: 'exercise-detail',
+      component: () => import('@/views/ExerciseDetailView.vue'),
+      props: true,
+      meta: { title: 'Detail cviku' },
+    },
+    {
       path: '/nutrition',
       name: 'nutrition',
       component: () => import('@/views/NutritionView.vue'),

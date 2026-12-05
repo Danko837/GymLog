@@ -2,6 +2,8 @@
 // AppSidebar – hlavná navigácia.
 // Na počítači je to bočný panel vľavo, na mobile spodná lišta s ikonami.
 // Položky dostane cez prop "items", takže komponent nemá natvrdo zapísané stránky.
+import { useRoute } from 'vue-router'
+
 defineProps({
   items: {
     type: Array,
@@ -9,6 +11,14 @@ defineProps({
     // Každá položka: { to: '/workouts', label: 'Tréningy', icon: Dumbbell }
   },
 })
+
+const route = useRoute()
+
+// Položka je aktívna aj na podstránkach: "Cviky" svieti aj na /exercises/drep.
+// Dashboard ("/") len na presnej adrese, inak by svietil vždy.
+function isActive(path) {
+  return path === '/' ? route.path === '/' : route.path.startsWith(path)
+}
 </script>
 
 <template>
@@ -19,7 +29,14 @@ defineProps({
     </RouterLink>
 
     <nav class="sidebar__nav" aria-label="Hlavná navigácia">
-      <RouterLink v-for="item in items" :key="item.to" :to="item.to" class="sidebar__link">
+      <RouterLink
+        v-for="item in items"
+        :key="item.to"
+        :to="item.to"
+        class="sidebar__link"
+        :class="{ 'is-active': isActive(item.to) }"
+        :aria-current="isActive(item.to) ? 'page' : undefined"
+      >
         <component :is="item.icon" class="sidebar__icon" :size="20" :stroke-width="1.75" />
         <span class="sidebar__label">{{ item.label }}</span>
       </RouterLink>
@@ -71,8 +88,8 @@ defineProps({
   text-decoration: none;
 }
 
-/* Aktívnu položku označí RouterLink triedou router-link-active */
-.sidebar__link.router-link-active {
+/* Aktívna položka (trieda is-active z funkcie isActive) */
+.sidebar__link.is-active {
   color: var(--color-accent);
 }
 
@@ -143,13 +160,13 @@ defineProps({
     background-color: var(--color-surface);
   }
 
-  .sidebar__link.router-link-active {
+  .sidebar__link.is-active {
     background-color: var(--color-surface-2);
     color: var(--color-text);
   }
 
   /* Zelený pásik vľavo pri aktívnej položke */
-  .sidebar__link.router-link-active::before {
+  .sidebar__link.is-active::before {
     content: '';
     position: absolute;
     top: 25%;
@@ -160,7 +177,7 @@ defineProps({
     background-color: var(--color-accent);
   }
 
-  .sidebar__link.router-link-active .sidebar__icon {
+  .sidebar__link.is-active .sidebar__icon {
     color: var(--color-accent);
   }
 
