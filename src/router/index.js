@@ -1,8 +1,66 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import DashboardView from '@/views/DashboardView.vue'
 
+// Hash história (URL ako /#/workouts): GitHub Pages je statický hosting
+// a nevie presmerovať /workouts na index.html. S hashom obnovenie stránky
+// (F5) funguje na každej podstránke bez chyby 404.
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+  history: createWebHashHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'dashboard',
+      component: DashboardView, // úvodná stránka sa načíta hneď
+      meta: { title: 'Dashboard' },
+    },
+    {
+      path: '/workouts',
+      name: 'workouts',
+      // Lazy loading: kód stránky sa stiahne až pri prvej návšteve
+      component: () => import('@/views/WorkoutsView.vue'),
+      meta: { title: 'Tréningy' },
+    },
+    {
+      path: '/exercises',
+      name: 'exercises',
+      component: () => import('@/views/ExercisesView.vue'),
+      meta: { title: 'Cviky' },
+    },
+    {
+      path: '/nutrition',
+      name: 'nutrition',
+      component: () => import('@/views/NutritionView.vue'),
+      meta: { title: 'Výživa' },
+    },
+    {
+      path: '/progress',
+      name: 'progress',
+      component: () => import('@/views/ProgressView.vue'),
+      meta: { title: 'Progres' },
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: () => import('@/views/SettingsView.vue'),
+      meta: { title: 'Nastavenia' },
+    },
+    {
+      // Akákoľvek neexistujúca adresa → stránka 404
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('@/views/NotFoundView.vue'),
+      meta: { title: 'Stránka nenájdená' },
+    },
+  ],
+  // Po prechode na inú stránku začni hore
+  scrollBehavior() {
+    return { top: 0 }
+  },
+})
+
+// Po každej navigácii nastav titulok karty prehliadača
+router.afterEach((to) => {
+  document.title = to.meta.title ? `${to.meta.title} · GymLog` : 'GymLog'
 })
 
 export default router
