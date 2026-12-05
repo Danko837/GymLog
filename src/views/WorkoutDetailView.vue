@@ -143,9 +143,24 @@ function deleteWorkout() {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-3);
   margin-bottom: var(--space-5);
+}
+
+/* Na mobile: nepárna posledná karta sa roztiahne na celý riadok */
+.stats > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
 
 .exercises {
@@ -222,15 +237,5 @@ function deleteWorkout() {
 .sets tfoot td {
   font-weight: 600;
   color: var(--color-text-muted);
-}
-
-.stats :deep(.stat-card__value) {
-  font-size: var(--text-2xl);
-}
-
-@media (min-width: 700px) {
-  .stats :deep(.stat-card__value) {
-    font-size: var(--text-3xl);
-  }
 }
 </style>
