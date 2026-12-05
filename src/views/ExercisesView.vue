@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 import { Plus, Search } from '@lucide/vue'
 import { useExercisesStore } from '@/stores/exercises'
 import { EQUIPMENT, MUSCLE_GROUPS } from '@/data/exercises'
+import { normalizeText } from '@/utils/format'
 import PageHeader from '@/components/PageHeader.vue'
 import FormInput from '@/components/FormInput.vue'
 import ExerciseCard from '@/components/ExerciseCard.vue'
@@ -19,19 +20,12 @@ const search = ref('')
 const activeMuscle = ref('Všetky')
 const muscleFilters = ['Všetky', ...MUSCLE_GROUPS]
 
-// Bez diakritiky a veľkých písmen, aby "mrtvy" našlo "Mŕtvy ťah"
-function normalize(text) {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-}
-
+// Hľadanie ignoruje diakritiku: "mrtvy" nájde "Mŕtvy ťah"
 const filteredExercises = computed(() => {
-  const query = normalize(search.value.trim())
+  const query = normalizeText(search.value.trim())
   return exercisesStore.exercises.filter((exercise) => {
     const matchesMuscle = activeMuscle.value === 'Všetky' || exercise.muscle === activeMuscle.value
-    const matchesSearch = normalize(exercise.name).includes(query)
+    const matchesSearch = normalizeText(exercise.name).includes(query)
     return matchesMuscle && matchesSearch
   })
 })

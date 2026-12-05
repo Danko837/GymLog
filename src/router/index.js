@@ -21,6 +21,28 @@ const router = createRouter({
       meta: { title: 'Tréningy' },
     },
     {
+      // Statická trasa "new" má prednosť pred dynamickou ":id"
+      path: '/workouts/new',
+      name: 'workout-new',
+      component: () => import('@/views/WorkoutEditorView.vue'),
+      meta: { title: 'Nový tréning' },
+    },
+    {
+      path: '/workouts/:id',
+      name: 'workout-detail',
+      component: () => import('@/views/WorkoutDetailView.vue'),
+      props: true,
+      meta: { title: 'Detail tréningu' },
+    },
+    {
+      // Rovnaký komponent ako pri novom tréningu, len dostane id
+      path: '/workouts/:id/edit',
+      name: 'workout-edit',
+      component: () => import('@/views/WorkoutEditorView.vue'),
+      props: true,
+      meta: { title: 'Úprava tréningu' },
+    },
+    {
       path: '/exercises',
       name: 'exercises',
       component: () => import('@/views/ExercisesView.vue'),

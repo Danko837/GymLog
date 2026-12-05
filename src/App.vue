@@ -19,10 +19,12 @@ const navItems = [
     <AppSidebar :items="navItems" />
 
     <main class="app-main">
-      <!-- v-slot nám dá komponent stránky, aby sme ho mohli obaliť animáciou -->
-      <RouterView v-slot="{ Component }">
+      <!-- v-slot nám dá komponent stránky, aby sme ho mohli obaliť animáciou.
+           :key podľa adresy: pri zmene URL sa stránka vytvorí nanovo, aj keď
+           dve trasy používajú rovnaký komponent (napr. úprava → nový tréning). -->
+      <RouterView v-slot="{ Component, route }">
         <Transition name="page" mode="out-in">
-          <component :is="Component" />
+          <component :is="Component" :key="route.path" />
         </Transition>
       </RouterView>
     </main>

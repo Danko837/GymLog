@@ -2,13 +2,11 @@ import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { DEFAULT_EXERCISES } from '@/data/exercises'
 import { loadState, saveState } from '@/utils/storage'
+import { normalizeText } from '@/utils/format'
 
 // Z názvu cviku vytvorí slug do URL: "Tlaky s jednoručkami" → "tlaky-s-jednoruckami"
 function slugify(text) {
-  return text
-    .normalize('NFD') // rozloží "č" na "c" + mäkčeň
-    .replace(/[̀-ͯ]/g, '') // odstráni diakritiku
-    .toLowerCase()
+  return normalizeText(text) // bez diakritiky, malými písmenami
     .trim()
     .replace(/[^a-z0-9]+/g, '-') // všetko okrem písmen a číslic → pomlčka
     .replace(/^-+|-+$/g, '') // pomlčky na začiatku a konci preč

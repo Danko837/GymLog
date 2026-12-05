@@ -45,3 +45,11 @@ export function plural(count, one, few, many) {
   if (count >= 2 && count <= 4) return `${count} ${few}`
   return `${count} ${many}`
 }
+
+// Text na porovnávanie pri hľadaní: bez diakritiky a malými písmenami ("Mŕtvy" → "mrtvy")
+export function normalizeText(text) {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
