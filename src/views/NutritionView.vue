@@ -1,6 +1,6 @@
 <script setup>
 // Nutrition – kalorický denník a makroživiny. Funkčnosť pribudne v krokoch 15–16.
-import { Utensils } from 'lucide-vue-next'
+import { Utensils } from '@lucide/vue'
 import PageHeader from '@/components/PageHeader.vue'
 import EmptyState from '@/components/EmptyState.vue'
 </script>

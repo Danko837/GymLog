@@ -1,6 +1,6 @@
 <script setup>
 // Progress – telesná hmotnosť, štatistiky a grafy. Funkčnosť pribudne v krokoch 17–18.
-import { ChartLine } from 'lucide-vue-next'
+import { ChartLine } from '@lucide/vue'
 import PageHeader from '@/components/PageHeader.vue'
 import EmptyState from '@/components/EmptyState.vue'
 </script>

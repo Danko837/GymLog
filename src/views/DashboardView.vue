@@ -1,6 +1,6 @@
 <script setup>
 // Dashboard – prehľad. Zatiaľ bez dát; čísla doplníme, keď vzniknú Pinia stores.
-import { Dumbbell } from 'lucide-vue-next'
+import { Dumbbell } from '@lucide/vue'
 import PageHeader from '@/components/PageHeader.vue'
 import StatCard from '@/components/StatCard.vue'
 import EmptyState from '@/components/EmptyState.vue'

@@ -1,6 +1,6 @@
 <script setup>
 // Koreňový komponent: navigácia + obsah aktuálnej stránky.
-import { ChartLine, Dumbbell, LayoutDashboard, Library, Settings, Utensils } from 'lucide-vue-next'
+import { ChartLine, Dumbbell, LayoutDashboard, Library, Settings, Utensils } from '@lucide/vue'
 import AppSidebar from '@/components/AppSidebar.vue'
 
 // Položky menu – poradie tu určuje poradie v navigácii

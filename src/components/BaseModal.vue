@@ -3,7 +3,7 @@
 // <BaseModal v-model="isOpen" title="Nový tréning"> ...obsah... </BaseModal>
 // Obsah ide do predvoleného slotu, tlačidlá do slotu "footer".
 import { onMounted, onUnmounted, useId, watch } from 'vue'
-import { X } from 'lucide-vue-next'
+import { X } from '@lucide/vue'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },

@@ -1,6 +1,6 @@
 <script setup>
 // Workouts – tréningový denník a história. Funkčnosť pribudne v kroku 13.
-import { Dumbbell } from 'lucide-vue-next'
+import { Dumbbell } from '@lucide/vue'
 import PageHeader from '@/components/PageHeader.vue'
 import EmptyState from '@/components/EmptyState.vue'
 </script>

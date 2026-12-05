@@ -1,6 +1,6 @@
 <script setup>
 // Exercise Library – knižnica cvikov. Funkčnosť pribudne v krokoch 10–11.
-import { Library } from 'lucide-vue-next'
+import { Library } from '@lucide/vue'
 import PageHeader from '@/components/PageHeader.vue'
 import EmptyState from '@/components/EmptyState.vue'
 </script>

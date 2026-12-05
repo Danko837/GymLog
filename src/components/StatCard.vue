@@ -2,7 +2,7 @@
 // StatCard – karta s jednou metrikou (napr. "Objem tento týždeň: 12 480 kg").
 // Voliteľný prop "trend" je zmena v percentách: kladná = zelená šípka hore.
 import { computed } from 'vue'
-import { TrendingDown, TrendingUp } from 'lucide-vue-next'
+import { TrendingDown, TrendingUp } from '@lucide/vue'
 
 const props = defineProps({
   label: { type: String, required: true },
