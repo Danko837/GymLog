@@ -1,26 +1,47 @@
 <script setup>
-// Koreňový komponent. <RouterView> vykreslí stránku podľa aktuálnej URL.
+// Koreňový komponent: navigácia + obsah aktuálnej stránky.
+import { ChartLine, Dumbbell, LayoutDashboard, Library, Settings, Utensils } from 'lucide-vue-next'
+import AppSidebar from '@/components/AppSidebar.vue'
+
+// Položky menu – poradie tu určuje poradie v navigácii
+const navItems = [
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/workouts', label: 'Tréningy', icon: Dumbbell },
+  { to: '/exercises', label: 'Cviky', icon: Library },
+  { to: '/nutrition', label: 'Výživa', icon: Utensils },
+  { to: '/progress', label: 'Progres', icon: ChartLine },
+  { to: '/settings', label: 'Nastavenia', icon: Settings },
+]
 </script>
 
 <template>
-  <main class="app-main">
-    <!-- v-slot nám dá komponent stránky, aby sme ho mohli obaliť animáciou -->
-    <RouterView v-slot="{ Component }">
-      <Transition name="page" mode="out-in">
-        <component :is="Component" />
-      </Transition>
-    </RouterView>
-  </main>
+  <div class="app">
+    <AppSidebar :items="navItems" />
+
+    <main class="app-main">
+      <!-- v-slot nám dá komponent stránky, aby sme ho mohli obaliť animáciou -->
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
+    </main>
+  </div>
 </template>
 
 <style scoped>
 .app-main {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
+  /* dole miesto pre mobilnú lištu */
+  padding: var(--space-5) var(--space-4) calc(var(--space-7) + 40px);
 }
 
 @media (min-width: 900px) {
+  .app {
+    padding-left: var(--sidebar-width);
+  }
+
   .app-main {
     padding: var(--space-7) var(--space-6);
   }
